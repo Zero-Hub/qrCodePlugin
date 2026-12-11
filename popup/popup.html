@@ -28,7 +28,10 @@
     <section class="url-block">
       <div class="url-label">
         <span id="mapped-label">映射后地址</span>
-        <button id="btn-copy" class="link-btn" type="button">复制</button>
+        <span class="url-actions">
+          <button id="btn-open" class="link-btn hidden" type="button" title="在新标签页打开这个地址">打开</button>
+          <button id="btn-copy" class="link-btn" type="button">复制</button>
+        </span>
       </div>
       <div id="mapped-url" class="url-value mono"></div>
       <div id="no-rule-tip" class="hint hidden">未配置匹配规则，使用原始地址</div>
@@ -38,12 +41,29 @@
       <summary>原始地址</summary>
       <div id="raw-url" class="url-value mono"></div>
     </details>
+
+    <!-- 仅当原始地址是 localhost / 127.0.0.1 时显示 -->
+    <section id="lan-block" class="url-block lan-block hidden">
+      <div class="url-label">
+        <span class="lan-title">
+          IP 地址
+          <select id="lan-select" class="lan-select hidden" title="本机有多个网卡地址，请选择手机能访问到的那个（会记住选择）"></select>
+        </span>
+        <span id="lan-actions" class="url-actions">
+          <button id="btn-open-lan" class="link-btn" type="button" title="在新标签页打开这个地址">打开</button>
+          <button id="btn-copy-lan" class="link-btn" type="button">复制</button>
+        </span>
+      </div>
+      <div id="lan-url" class="url-value mono"></div>
+      <div id="lan-tip" class="hint hidden">未探测到本机局域网 IP（可能未联网，或浏览器限制了 WebRTC）</div>
+    </section>
   </main>
 
   <div id="toast" class="toast hidden">已复制</div>
 
   <script src="../lib/qrcode.min.js"></script>
   <script src="../shared/mapping.js"></script>
+  <script src="../shared/lan-ip.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

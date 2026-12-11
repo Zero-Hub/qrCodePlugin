@@ -41,16 +41,18 @@ QR Code for Mobile 是一款专为前端开发者打造的轻量工具。
 • 适合本地开发场景：把 http://127.0.0.1:5500 之类的本机地址映射为已部署到公网的代理域名，无需手动改 URL，一键就能在真机调试。
 • 可同时配置多条规则，按列表顺序匹配，命中即停。
 • 弹窗内可临时禁用映射，一键复制最终二维码对应的链接。
+• localhost / 127.0.0.1 页面会自动换成本机局域网 IP（ip:端口），同一 Wi-Fi 下的手机扫码即可访问，无需配置。
 
 隐私与安全：
 • 完全本地运行，不联网、不上传任何数据。
 • 仅在你点击图标时读取当前标签页 URL，仅用于即时生成二维码。
+• 仅在当前页是本机地址时，在本地查询本机局域网 IP 用于生成二维码，不会上传。
 • 映射规则保存在浏览器本地（chrome.storage.sync），可随浏览器账号同步到你自己的其他设备。
 • 不收集任何使用数据，不集成任何第三方追踪、广告或分析 SDK。
 
 权限说明：
 • activeTab：在你点击图标时读取当前标签页 URL。
-• storage：保存你的映射规则。
+• storage：保存你的映射规则与选用的本机 IP。
 ```
 
 **英文**：
@@ -63,16 +65,18 @@ What it does:
 • Designed for local development: map http://127.0.0.1:5500 (or any local dev address) to a publicly reachable URL, and your phone can hit the local app via your reverse proxy without manual URL editing.
 • Multiple rules supported, matched top-to-bottom; the first match wins.
 • Temporarily disable mapping from the popup, copy the final URL with one click.
+• localhost / 127.0.0.1 pages are automatically rewritten to your machine's LAN IP (ip:port), so a phone on the same Wi-Fi can open them with zero configuration.
 
 Privacy & security:
 • Runs entirely in your browser. No network requests, no telemetry.
 • Reads the active tab URL only when you click the icon, only to generate the QR code in-memory.
+• Looks up your machine's LAN IP locally, only for localhost pages, only to build the QR code. Never transmitted.
 • Mapping rules are stored via chrome.storage.sync — synced only by your browser, only to your own devices.
 • No data collection, no third-party tracking, no ads.
 
 Permissions:
 • activeTab — read the current tab URL when you open the popup.
-• storage — save your mapping rules locally.
+• storage — save your mapping rules and preferred LAN IP locally.
 ```
 
 ### 2.3 关键词 / 搜索词（Search terms，最多 7 个）

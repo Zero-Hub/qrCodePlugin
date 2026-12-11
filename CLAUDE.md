@@ -30,6 +30,11 @@ python3 tools/generate-icons.py
 
 二者通过 **`shared/mapping.js`** 共享逻辑。该文件用 IIFE 把工具函数挂到全局 `window.QRMapping`，由 HTML 里的 `<script src="../shared/mapping.js">` 引入（**不是** ES module，没有 import/export）。`popup.js` / `options.js` 直接调用 `QRMapping.*`。新增共享逻辑应放进这里并扩展 `window.QRMapping`。
 
+另有 **`shared/lan-ip.js`**（同样是 IIFE，挂在 `window.QRLanIp`，目前只有 popup 引入）：探测本机局域网 IP，并把 localhost 地址改写成 `ip:port`。
+- 探测靠 WebRTC 的 ICE host 候选：扩展页面（`chrome-extension://`）里不做 mDNS 隐藏，能拿到各网卡真实 IPv4；不需要任何额外权限，也不连接服务器。
+- 多个网卡时按 `scoreOf()` 排序（有线 > Wi-Fi > `.1` 结尾的虚拟网桥 > 非私有网段 > VPN/隧道），用户在弹窗下拉框里的选择存在 `chrome.storage.local` 的 `preferredLanIp`（设备相关，刻意不同步）。
+- 弹窗规则：原始地址是本机回环（`localhost`、`*.localhost`、`127.x`、`[::1]`、`0.0.0.0`）时显示「IP 地址」栏；二维码的最终地址若仍是回环地址（未命中映射或临时禁用映射），自动换成 IP 地址。
+
 数据流：`chrome.tabs.query`（当前 tab URL） → `QRMapping.applyMapping(url, mappings)` → `new QRCode(...)` 绘制。规则持久化在 **`chrome.storage.sync`**（随 Microsoft 账号在多端 Edge 间同步），由 `QRMapping.loadMappings/saveMappings` 读写。若要改成不同步，把 `shared/mapping.js` 里的 `chrome.storage.sync` 改成 `chrome.storage.local`。
 
 ### 映射规则的数据结构与匹配

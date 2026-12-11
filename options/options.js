@@ -39,7 +39,10 @@
         <input type="text" data-field="from" placeholder="http://127.0.0.1:5500/static-design" />
         <span class="col-arrow">→</span>
         <input type="text" data-field="to"   placeholder="https://static.example.com" />
-        <span class="col-act"><button type="button" class="btn-del" data-idx="${idx}">删除</button></span>
+        <span class="col-act">
+          <button type="button" class="btn-row btn-copy" data-idx="${idx}" title="复制这条规则为新的一行">复制</button>
+          <button type="button" class="btn-row btn-del" data-idx="${idx}">删除</button>
+        </span>
       `;
       // 设置值（避免插值时引号转义问题）
       row.querySelector('input[data-field="from"]').value = rule.from || '';
@@ -135,11 +138,27 @@
 
   els.list.addEventListener('click', (e) => {
     const target = e.target;
-    if (target instanceof HTMLElement && target.classList.contains('btn-del')) {
-      const idx = Number(target.dataset.idx);
+    if (!(target instanceof HTMLElement)) return;
+    const idx = Number(target.dataset.idx);
+
+    if (target.classList.contains('btn-del')) {
       readBackToDraft();
       draft.splice(idx, 1);
       render();
+    } else if (target.classList.contains('btn-copy')) {
+      // 复制当前行（含未保存的修改）插到它下面，方便基于已有规则改出新规则
+      readBackToDraft();
+      const src = draft[idx];
+      if (!src) return;
+      draft.splice(idx + 1, 0, { ...src, id: QRMapping.newId() });
+      render();
+      setStatus(`已复制第 ${idx + 1} 行，请修改源地址后保存（源地址不能重复）`);
+      const row = els.list.querySelectorAll('.rule-row')[idx + 1];
+      if (row) {
+        const input = row.querySelector('input[data-field="from"]');
+        input.focus();
+        input.select();
+      }
     }
   });
 
