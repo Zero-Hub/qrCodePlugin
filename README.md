@@ -2,8 +2,10 @@
 
 一款面向前端开发者的 Microsoft Edge 扩展（Manifest V3）。
 点击工具栏图标，把当前标签页地址生成二维码，方便用手机扫码访问。
-支持配置「域名映射规则」，把本机开发地址（如 `http://127.0.0.1:5500`）自动替换成
-公网代理地址（如 `https://xxxx.dpdns.org`），路径与查询参数原样保留。
+支持配置「映射规则」，把本机开发地址（如 `http://127.0.0.1:5500`、
+`http://localhost:63342/static-design`，甚至本地 `file://` 文件）自动替换成
+公网代理地址（如 `https://xxxx.dpdns.org`），剩余路径、查询参数与锚点原样保留，
+方便在真机上调试本地页面。
 
 > 代码符合 MV3 规范，理论上 Chrome 也可加载使用，但本仓库以 **Microsoft Edge Add-ons** 上架为准。
 
@@ -25,6 +27,10 @@ qrCodePlugin/
 └── README.md
 ```
 
+## 安装
+
+已提交 Microsoft Edge Add-ons 审核（v1.0.0，审核中）；通过后这里补商店安装链接。
+
 ## 本地加载（开发期）
 
 1. 打开 `edge://extensions`
@@ -35,9 +41,12 @@ qrCodePlugin/
 
 1. **生成二维码**：点击工具栏图标，弹窗自动显示当前标签页 URL 的二维码。
 2. **配置映射规则**：点弹窗右上角齿轮 → 打开配置页 → 添加 / 编辑规则 → 保存。
-   - 「源域名」「目标域名」按 `origin`（协议+主机+端口）整体匹配。
+   - 源地址可只写域名（协议+主机+端口），也可带路径前缀；多条规则同时命中时，
+     路径前缀更具体的优先。
    - 例：源 `http://127.0.0.1:5500` → 目标 `https://xxxxx.dpdns.org`
      时，访问 `http://127.0.0.1:5500/foo?x=1` 会生成 `https://xxxxx.dpdns.org/foo?x=1` 的二维码。
+   - 本地文件例：源 `file:///Users/you/static-design` → 目标 `https://static.example.org`，
+     打开该目录下的 html 文件即可生成公网地址的二维码。
 3. **本次禁用映射**：弹窗里的「使用域名映射」开关，关闭后立即用原始地址重画二维码。
    只在本次弹窗有效，不会影响保存的规则。
 4. **复制链接**：弹窗里的「复制」按钮一键复制二维码对应的链接。
@@ -58,13 +67,9 @@ bash tools/build-zip.sh
 
 ## 提交到 Microsoft Edge Add-ons
 
-1. 注册：[Microsoft Partner Center](https://partner.microsoft.com/dashboard/microsoftedge)
-   （免费，必须用个人 MSA：outlook.com / live.com / hotmail.com）。
-2. 把 `PRIVACY.md` 发布成一个公开 URL（GitHub Pages 或仓库 raw 链接）。
-3. 在 Partner Center 「Create new extension」→ 上传 `dist/*.zip`。
-4. 填写商店列表 → 直接照抄 [`STORE_LISTING.md`](./STORE_LISTING.md)。
-5. 上传 1280×800 截图（至少 1 张，推荐 2~3 张）。
-6. 提交，等邮件通知，通常 1–3 个工作日。
+v1.0.0 已于 2026-12-21 提交审核（中英双语商店页，Public，免费）。
+后续版本：改 `manifest.json` 版本号 → `bash tools/build-zip.sh` 打包 →
+Partner Center 上传新包 → 按 [`STORE_LISTING.md`](./STORE_LISTING.md) 核对商店页 → 提交。
 
 ## 数据存储
 
@@ -73,7 +78,8 @@ bash tools/build-zip.sh
 
 ## 不支持的页面
 
-`edge://`、`chrome://`、`about:`、`file://` 等内部协议页面无法生成二维码，弹窗会显示提示。
+`edge://`、`chrome://`、`about:` 等内部协议页面无法生成二维码，弹窗会显示提示。
+本地 `file://` 页面需先配置映射规则、转换成 http(s) 公网地址后才能生成可扫码的二维码。
 
 ## 第三方代码
 
