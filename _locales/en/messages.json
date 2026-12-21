@@ -1,0 +1,5 @@
+{
+  "appName": { "message": "QR Code for Mobile" },
+  "appDesc": { "message": "Generate a QR code for the current tab URL, with origin mapping for on-device testing of local pages." },
+  "actionTitle": { "message": "Generate QR code for this page" }
+}

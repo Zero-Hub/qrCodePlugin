@@ -1,0 +1,5 @@
+{
+  "appName": { "message": "QR Code for Mobile" },
+  "appDesc": { "message": "把当前标签页地址生成二维码，可配置开发→公网域名映射，方便手机扫码调试本地页面。" },
+  "actionTitle": { "message": "生成当前页二维码" }
+}
