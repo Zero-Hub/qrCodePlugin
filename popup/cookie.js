@@ -52,7 +52,7 @@
     try {
       granted = await chrome.permissions.request({
         permissions: ['cookies'],
-        origins: ['*://*/*']
+        origins: ['<all_urls>']
       });
     } catch (e) {
       els.site.textContent = '申请 Cookie 权限失败：' + (e.message || e);
