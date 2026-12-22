@@ -294,22 +294,29 @@
     els.caddyStatus.textContent = '检测中…';
     els.caddyStatus.className = 'status';
     try {
-      const granted = await chrome.permissions.request({ origins: ['http://127.0.0.1/*'] });
-      if (!granted) {
-        els.caddyStatus.textContent = '未授权访问本机地址，无法检测';
-        els.caddyStatus.classList.add('err');
-        return;
+      // 优先走公网健康域名（模板 p{port}.域名 -> health.域名，经隧道到 Caddy），
+      // 浏览器不拦截；没填模板时退回本机探测（可能被私有网络限制拦截）。
+      const template = QRMapping.normalizePortTemplate(els.portTemplate.value);
+      let url = 'http://127.0.0.1:18080/healthz';
+      if (template) {
+        url = template.replace('p{port}', 'health').replace('{port}', 'health') + '/healthz';
+      } else {
+        const granted = await chrome.permissions.request({ origins: ['http://127.0.0.1/*'] });
+        if (!granted) {
+          els.caddyStatus.textContent = '未授权访问本机地址，无法检测；填好端口模板后可走公网检测';
+          els.caddyStatus.classList.add('err');
+          return;
+        }
       }
       const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 2000);
-      // no-cors：只探测端口是否有人应答，不读响应内容，绕开跨域/私有网络限制
-      const resp = await fetch('http://127.0.0.1:18080/healthz', { signal: ctrl.signal, mode: 'no-cors' });
+      const timer = setTimeout(() => ctrl.abort(), 5000);
+      const resp = await fetch(url, { signal: ctrl.signal, mode: 'no-cors' });
       clearTimeout(timer);
       if (resp.ok || resp.type === 'opaque') {
         els.caddyStatus.textContent = 'Caddy 运行中（18080）';
         els.caddyStatus.classList.add('ok');
       } else {
-        els.caddyStatus.textContent = '18080 有响应但不是 Caddy 健康检查（HTTP ' + resp.status + '）';
+        els.caddyStatus.textContent = '健康检查返回 HTTP ' + resp.status + '，Caddy 可能未运行';
         els.caddyStatus.classList.add('err');
       }
     } catch (e) {
