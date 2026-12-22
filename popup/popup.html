@@ -85,9 +85,30 @@
       <button id="ck-add" class="btn" type="button">+ 新增</button>
       <button id="ck-import" class="btn" type="button">导入</button>
       <button id="ck-export" class="btn" type="button">导出</button>
-      <input id="ck-file" type="file" accept=".json,application/json" hidden />
     </div>
   </section>
+
+  <div id="cookie-import-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="cookie-import-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <strong id="cookie-import-title">Cookie 导入</strong>
+        <button id="ck-import-close" class="modal-close" type="button" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-hint">支持格式：JSON、Header String、Netscape</div>
+      <textarea id="ck-import-text" class="modal-textarea" spellcheck="false" placeholder="JSON:&#10;[{\"name\":\"Cookie\",\"value\":\"text\",[...] }]&#10;&#10;Header String:&#10;Cookie=text;Editor=yes&#10;&#10;Netscape:&#10;# Netscape HTTP Cookie File&#10;cookie-editor.com&#9;TRUE&#9;/&#9;TRUE&#9;0&#9;Cookie&#9;text"></textarea>
+      <div class="modal-actions">
+        <button id="ck-import-cancel" class="btn" type="button">取消</button>
+        <button id="ck-import-submit" class="btn primary" type="button">导入</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="cookie-export-menu" class="export-menu hidden" role="menu" aria-label="导出格式">
+    <div class="export-title">导出为</div>
+    <button data-export-format="json" type="button">JSON</button>
+    <button data-export-format="header" type="button">Header String</button>
+    <button data-export-format="netscape" type="button">Netscape</button>
+  </div>
 
   <div id="toast" class="toast hidden">已复制</div>
 

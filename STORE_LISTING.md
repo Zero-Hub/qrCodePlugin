@@ -128,7 +128,7 @@ Edge 要求 **1280×800** 的 PNG / JPG。建议：
 | --- | --- |
 | Category | Developer tools |
 | Privacy policy required | **Yes**（同时贴上 PRIVACY URL） |
-| Hosts permission justification | _本扩展没有声明 host permissions_，留空 |
+| Hosts permission justification | Cookie 页签需要读取、编辑当前活动站点的 Cookie，并支持导入导出。扩展只在用户主动打开 Cookie 页签时使用该能力。 |
 | Single purpose description | `Generate a QR code for the current tab URL, with optional origin mapping for local development.` |
 | activeTab justification | `Read the current tab URL when the user clicks the toolbar icon, in order to encode it into a QR code.` |
 | storage justification | `Persist user-defined origin mapping rules locally.` |

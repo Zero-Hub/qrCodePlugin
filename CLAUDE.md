@@ -41,7 +41,7 @@ python3 tools/generate-icons.py
 
 ### 权限与限制
 
-- `permissions`: 仅 `activeTab` + `storage`，刻意保持最小。
+- `permissions`: `activeTab`、`storage`、`cookies`、`tabs`；`host_permissions` 为 `<all_urls>`，用于跨站读取和编辑当前站点 Cookie。
 - 只对 `http(s)` 页面生成二维码；`edge://`、`chrome://`、`about:`、`file://` 等内部协议会显示提示而不绘制（见 `popup.js` 的 `isQrAble`）。
 
 ## 修改时注意

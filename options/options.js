@@ -291,7 +291,7 @@
   });
 
   // 探测本机 Caddy（127.0.0.1:18080/healthz）。
-  // 扩展不能启停本地进程，这里只报状态；权限为可选权限，点击时才申请。
+  // 扩展不能启停本地进程，这里只报状态；全站访问权限已在 manifest 中声明。
   els.btnCaddyCheck.addEventListener('click', async () => {
     els.caddyStatus.textContent = '检测中…';
     els.caddyStatus.className = 'status';
@@ -302,13 +302,6 @@
       let url = 'http://127.0.0.1:18080/healthz';
       if (template) {
         url = template.replace('p{port}', 'health').replace('{port}', 'health') + '/healthz';
-      } else {
-        const granted = await chrome.permissions.request({ origins: ['<all_urls>'] });
-        if (!granted) {
-          els.caddyStatus.textContent = '未授权访问本机地址，无法检测；填好端口模板后可走公网检测';
-          els.caddyStatus.classList.add('err');
-          return;
-        }
       }
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 5000);
