@@ -71,13 +71,91 @@
     }
   }
 
+  // 规则存 storage.sync，随浏览器账号同步到其他设备。
+  // sync 单项上限 8KB，全部规则塞一个 key 时规则多会保存失败，
+  // 因此按 ~6KB 分片存 mappings0..N，并用 mappingsMeta 记录片数；
+  // 旧版本单 key（mappings）仍可读，下次保存时迁移为分片。
+  const CHUNK_BYTES = 6000;
+
+  function chunkMappings(mappings) {
+    const chunks = [];
+    let current = [];
+    let currentSize = 2; // "[]"
+    for (const rule of mappings) {
+      const size = JSON.stringify(rule).length + 1; // 含逗号
+      if (current.length && currentSize + size > CHUNK_BYTES) {
+        chunks.push(current);
+        current = [];
+        currentSize = 2;
+      }
+      current.push(rule);
+      currentSize += size;
+    }
+    if (current.length || chunks.length === 0) chunks.push(current);
+    return chunks;
+  }
+
   async function loadMappings() {
+    const { mappingsMeta } = await chrome.storage.sync.get('mappingsMeta');
+    if (mappingsMeta && Number.isInteger(mappingsMeta.chunks)) {
+      const keys = [];
+      for (let i = 0; i < mappingsMeta.chunks; i++) keys.push('mappings' + i);
+      const stored = await chrome.storage.sync.get(keys);
+      const out = [];
+      for (const key of keys) {
+        if (Array.isArray(stored[key])) out.push(...stored[key]);
+      }
+      return out;
+    }
     const { mappings } = await chrome.storage.sync.get('mappings');
     return Array.isArray(mappings) ? mappings : [];
   }
 
   async function saveMappings(mappings) {
-    await chrome.storage.sync.set({ mappings: mappings });
+    const { mappingsMeta: oldMeta } = await chrome.storage.sync.get('mappingsMeta');
+    const chunks = chunkMappings(mappings);
+    const payload = { mappingsMeta: { chunks: chunks.length } };
+    chunks.forEach((chunk, i) => { payload['mappings' + i] = chunk; });
+    await chrome.storage.sync.set(payload);
+    // 清理旧单 key 与多余分片（规则变少时）
+    const stale = ['mappings'];
+    const oldCount = oldMeta && Number.isInteger(oldMeta.chunks) ? oldMeta.chunks : 0;
+    for (let i = chunks.length; i < oldCount; i++) stale.push('mappings' + i);
+    await chrome.storage.sync.remove(stale);
+  }
+
+  // 端口域名模板：如 https://p{port}.example.com
+  // 当前页是 localhost/127.0.0.1/[::1] 且带显式端口、又没命中映射规则时，
+  // 把 {port} 换成本地端口，路径/查询/锚点保持不变。
+  function normalizePortTemplate(input) {
+    const t = (input || '').trim();
+    if (!t) return '';
+    if (!t.includes('{port}')) return null;
+    try {
+      const u = new URL(t.replaceAll('{port}', '5173'));
+      if (u.protocol !== 'http:' && u.protocol !== 'https:') return null;
+      return t.replace(/\/+$/, '');
+    } catch { return null; }
+  }
+
+  function applyPortTemplate(originalUrl, template) {
+    const t = normalizePortTemplate(template);
+    if (!t) return null;
+    try {
+      const u = new URL(originalUrl);
+      const local = ['localhost', '127.0.0.1', '[::1]'].includes(u.hostname);
+      if (!local || !u.port) return null;
+      return t.replaceAll('{port}', u.port) + u.pathname + u.search + u.hash;
+    } catch { return null; }
+  }
+
+  async function loadPortTemplate() {
+    const { portTemplate } = await chrome.storage.sync.get('portTemplate');
+    return typeof portTemplate === 'string' ? portTemplate : '';
+  }
+
+  async function savePortTemplate(template) {
+    await chrome.storage.sync.set({ portTemplate: template || '' });
   }
 
   function newId() {
@@ -93,6 +171,10 @@
     applyMapping,
     loadMappings,
     saveMappings,
+    normalizePortTemplate,
+    applyPortTemplate,
+    loadPortTemplate,
+    savePortTemplate,
     newId
   };
 })();

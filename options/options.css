@@ -148,3 +148,43 @@ code {
 
 .status.ok { color: #1a7f37; }
 .status.err { color: #d73a49; }
+
+.actions-sep {
+  width: 1px;
+  align-self: stretch;
+  background: #eaeef2;
+}
+
+.hint {
+  margin: 10px 0 0;
+  color: #8a8f98;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.template-box {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #eaeef2;
+}
+.template-box label { font-weight: 600; font-size: 13px; }
+.template-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+.template-row input[type="text"] {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid #d0d7de;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  outline: none;
+}
+.template-row input[type="text"]:focus {
+  border-color: #0969da;
+  box-shadow: 0 0 0 2px rgba(9, 105, 218, 0.18);
+}
+.template-row input.invalid { border-color: #d73a49; background: #fff5f5; }

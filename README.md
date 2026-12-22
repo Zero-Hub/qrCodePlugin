@@ -29,7 +29,7 @@ qrCodePlugin/
 
 ## 安装
 
-已提交 Microsoft Edge Add-ons 审核（v1.0.0，审核中）；通过后这里补商店安装链接。
+[在 Microsoft Edge Add-ons 安装](https://microsoftedge.microsoft.com/addons/detail/ohdkbgokiemfbgggkeliojeanajfmfib)（免费，Public）。
 
 ## 本地加载（开发期）
 
@@ -50,6 +50,14 @@ qrCodePlugin/
 3. **本次禁用映射**：弹窗里的「使用域名映射」开关，关闭后立即用原始地址重画二维码。
    只在本次弹窗有效，不会影响保存的规则。
 4. **复制链接**：弹窗里的「复制」按钮一键复制二维码对应的链接。
+5. **导入 / 导出规则**：配置页可把规则导出为 JSON 文件，在另一台电脑导入合并
+   （源地址重复的自动跳过）。
+6. **端口域名模板**（可选）：配置页填 `https://p{port}.example.com` 后，
+   当前页是 localhost / 127.0.0.1 带端口且没命中规则时，自动把 `{port}`
+   换成本地端口生成二维码。配合通配域名隧道 + 本机 Caddy 使用，
+   见 [`tools/caddy/`](./tools/caddy/)：隧道只配一条 `*.example.com` 通配路由
+   送到本机 18080，Caddy 按子域名 `p<端口>` 转发到对应本地端口，
+   每个新项目不用再逐个配置域名。
 
 ## 打包提交
 
@@ -59,7 +67,7 @@ python3 tools/generate-icons.py
 
 # 打包成可上传到 Microsoft Partner Center 的 zip
 bash tools/build-zip.sh
-# → dist/qr-code-for-mobile-v1.0.0.zip
+# → dist/qr-code-for-mobile-v<版本号>.zip
 ```
 
 打包脚本会自动排除 `.idea/`、`tools/`、`*.md`、`*.zip`、`.DS_Store` 等开发期文件，
@@ -67,7 +75,7 @@ bash tools/build-zip.sh
 
 ## 提交到 Microsoft Edge Add-ons
 
-v1.0.0 已于 2026-12-21 提交审核（中英双语商店页，Public，免费）。
+v1.0.0 已于 2026-12-21 上架 Microsoft Edge Add-ons（中英双语商店页，Public，免费）。
 后续版本：改 `manifest.json` 版本号 → `bash tools/build-zip.sh` 打包 →
 Partner Center 上传新包 → 按 [`STORE_LISTING.md`](./STORE_LISTING.md) 核对商店页 → 提交。
 

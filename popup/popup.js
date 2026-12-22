@@ -20,6 +20,7 @@
   let state = {
     rawUrl: '',
     mappings: [],
+    portTemplate: '',
     qr: null
   };
 
@@ -66,9 +67,14 @@
 
   function render() {
     const useMapping = els.toggle.checked;
-    const result = useMapping
+    let result = useMapping
       ? QRMapping.applyMapping(state.rawUrl, state.mappings)
       : { url: state.rawUrl, hit: null };
+    // 没命中规则时，本地端口地址走端口域名模板（如 p5173.example.com）
+    if (useMapping && !result.hit) {
+      const templated = QRMapping.applyPortTemplate(state.rawUrl, state.portTemplate);
+      if (templated) result = { url: templated, hit: null, viaTemplate: true };
+    }
 
     els.rawUrl.textContent = state.rawUrl;
     els.mappedUrl.textContent = result.url;
@@ -89,6 +95,9 @@
       els.noRuleTip.classList.add('hidden');
     } else if (result.hit) {
       els.mappedLbl.textContent = '映射后地址';
+      els.noRuleTip.classList.add('hidden');
+    } else if (result.viaTemplate) {
+      els.mappedLbl.textContent = '端口模板地址';
       els.noRuleTip.classList.add('hidden');
     } else {
       els.mappedLbl.textContent = '当前二维码内容';
@@ -118,6 +127,7 @@
     }
 
     state.mappings = await QRMapping.loadMappings();
+    state.portTemplate = await QRMapping.loadPortTemplate();
     render();
   }
 

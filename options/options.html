@@ -41,8 +41,29 @@
       <div class="actions">
         <button id="btn-add" class="btn">+ 新增规则</button>
         <button id="btn-save" class="btn primary">保存</button>
+        <span class="actions-sep"></span>
+        <button id="btn-export" class="btn">导出规则</button>
+        <button id="btn-import" class="btn">导入规则</button>
+        <input id="file-import" type="file" accept=".json,application/json" hidden />
         <span id="status" class="status"></span>
       </div>
+      <div class="template-box">
+        <label for="port-template">端口域名模板（可选）</label>
+        <div class="template-row">
+          <input id="port-template" type="text" placeholder="https://p{port}.example.com" />
+          <button id="btn-caddy-check" class="btn" type="button">检测本机 Caddy</button>
+          <span id="caddy-status" class="status"></span>
+        </div>
+        <p class="hint">
+          当前页是 localhost / 127.0.0.1 带端口、且没命中上面的规则时，
+          自动把 <code>{port}</code> 换成本地端口生成二维码地址，路径保持不变。
+          配合通配域名隧道 + 本机 Caddy 使用；留空则不启用。点「保存」生效。
+        </p>
+      </div>
+      <p class="hint">
+        导出为 JSON 文件，可在另一台电脑的配置页导入。导入时与现有规则合并，
+        源地址重复的跳过；导入后请检查并点击「保存」生效。
+      </p>
     </section>
   </div>
 

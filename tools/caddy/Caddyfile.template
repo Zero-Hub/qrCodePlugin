@@ -1,0 +1,27 @@
+# QR Code for Mobile —— 本机端口分发（配合 Cloudflare Tunnel 通配路由）
+# 隧道把 *.DOMAIN 全部送到本机 18080，这里按子域名 p<端口> 转发到对应本地端口。
+# 例：https://p5173.DOMAIN/foo  ->  http://127.0.0.1:5173/foo
+# 只接受 4-5 位端口（1000-99999，实际有效到 65535），系统端口不会被转发。
+{
+	auto_https off
+	admin off
+}
+
+:18080 {
+	@health {
+		host 127.0.0.1
+		path /healthz
+	}
+	handle @health {
+		respond "ok" 200
+	}
+
+	@port header_regexp port host ^p([0-9]{4,5})\.DOMAIN_REGEX$
+	handle @port {
+		reverse_proxy 127.0.0.1:{re.port.1}
+	}
+
+	handle {
+		respond "unknown host" 404
+	}
+}
