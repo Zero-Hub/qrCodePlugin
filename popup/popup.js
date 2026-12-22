@@ -11,6 +11,7 @@
     mappedUrl: $('#mapped-url'),
     rawUrl:    $('#raw-url'),
     btnCopy:   $('#btn-copy'),
+    btnOpen:   $('#btn-open'),
     btnOpts:   $('#btn-options'),
     noRuleTip: $('#no-rule-tip'),
     mappedLbl: $('#mapped-label'),
@@ -152,6 +153,11 @@
       catch { showToast('复制失败'); }
       document.body.removeChild(ta);
     }
+  });
+
+  els.btnOpen.addEventListener('click', () => {
+    const url = els.mappedUrl.textContent || '';
+    if (/^https?:\/\//i.test(url)) chrome.tabs.create({ url });
   });
 
   els.btnOpts.addEventListener('click', () => {

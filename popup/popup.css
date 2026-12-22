@@ -26,6 +26,7 @@ body {
 .url-label { display: flex; justify-content: space-between; color: #999; font-size: 12px; margin-bottom: 3px; }
 .url-value { word-break: break-all; line-height: 1.55; max-height: 80px; overflow-y: auto; }
 .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+.url-actions { display: flex; gap: 12px; }
 .link-btn { background: none; border: none; color: #0969da; cursor: pointer; padding: 0; font-size: 12px; }
 .hint { margin-top: 4px; color: #aaa; font-size: 12px; }
 .raw-details { margin-top: 12px; }
