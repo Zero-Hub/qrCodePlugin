@@ -293,9 +293,10 @@
       }
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 2000);
-      const resp = await fetch('http://127.0.0.1:18080/healthz', { signal: ctrl.signal });
+      // no-cors：只探测端口是否有人应答，不读响应内容，绕开跨域/私有网络限制
+      const resp = await fetch('http://127.0.0.1:18080/healthz', { signal: ctrl.signal, mode: 'no-cors' });
       clearTimeout(timer);
-      if (resp.ok) {
+      if (resp.ok || resp.type === 'opaque') {
         els.caddyStatus.textContent = 'Caddy 运行中（18080）';
         els.caddyStatus.classList.add('ok');
       } else {
