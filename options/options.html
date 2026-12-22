@@ -54,6 +54,26 @@
           <button id="btn-caddy-check" class="btn" type="button">检测本机 Caddy</button>
           <span id="caddy-status" class="status"></span>
         </div>
+        <details class="tutorial">
+          <summary>如何搭建通配域名 + 本机 Caddy（新项目不用再逐个配域名）</summary>
+          <ol>
+            <li>在 Cloudflare Zero Trust 的隧道里加一条通配路由：
+              <code>*.你的域名</code> → <code>http://localhost:18080</code>，
+              并在 DNS 加通配 CNAME <code>*</code> 指向隧道（开启代理）。</li>
+            <li>在本机安装 Caddy 端口分发（macOS，launchd 常驻）：
+              <div class="cmd-row">
+                <code id="cmd-install">git clone https://github.com/Zero-Hub/qrCodePlugin.git &amp;&amp; cd qrCodePlugin/tools/caddy &amp;&amp; ./install-macos.sh 你的域名</code>
+                <button id="btn-copy-install" class="btn" type="button">复制命令</button>
+              </div>
+              脚本在仓库 <code>tools/caddy/</code>，含 Caddyfile 模板与安装脚本，
+              也可<a href="https://github.com/Zero-Hub/qrCodePlugin/tree/main/tools/caddy" target="_blank" rel="noreferrer">在 GitHub 查看/下载</a>。</li>
+            <li>上方模板填 <code>https://p{port}.你的域名</code>，点「检测本机 Caddy」确认运行。</li>
+            <li>之后本地项目跑在任意端口，公网地址就是 <code>https://p端口号.你的域名</code>，
+              在 localhost 页面点插件自动生成对应二维码。</li>
+          </ol>
+          <p class="hint">注意：p端口子域名会把本机对应端口暴露到公网，只转发 4–5 位端口；
+            敏感服务建议再给通配域名加 Cloudflare Access 登录保护。</p>
+        </details>
         <p class="hint">
           当前页是 localhost / 127.0.0.1 带端口、且没命中上面的规则时，
           自动把 <code>{port}</code> 换成本地端口生成二维码地址，路径保持不变。

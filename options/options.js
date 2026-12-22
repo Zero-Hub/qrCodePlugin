@@ -14,7 +14,9 @@
     status:  $('#status'),
     portTemplate: $('#port-template'),
     btnCaddyCheck: $('#btn-caddy-check'),
-    caddyStatus: $('#caddy-status')
+    caddyStatus: $('#caddy-status'),
+    btnCopyInstall: $('#btn-copy-install'),
+    cmdInstall: $('#cmd-install')
   };
 
   // 内存中的草稿；保存时校验并写入 storage
@@ -322,6 +324,25 @@
     } catch (e) {
       els.caddyStatus.textContent = '检测不到 Caddy（' + (e.name || 'Error') + '）：若 p端口地址能打开则是浏览器拦截了探测，可忽略；否则终端执行 launchctl kickstart -k gui/$(id -u)/com.qr-mobile.caddy';
       els.caddyStatus.classList.add('err');
+    }
+  });
+
+  els.btnCopyInstall.addEventListener('click', async () => {
+    // 模板里已填域名时，把命令中的占位换成真实域名
+    let cmd = els.cmdInstall.textContent.trim();
+    const template = QRMapping.normalizePortTemplate(els.portTemplate.value);
+    if (template) {
+      try {
+        const host = new URL(template.replaceAll('{port}', '5173')).hostname;
+        const domain = host.replace(/^p5173\./, '');
+        cmd = cmd.replace('你的域名', domain);
+      } catch { /* 保持占位 */ }
+    }
+    try {
+      await navigator.clipboard.writeText(cmd);
+      setStatus('安装命令已复制', 'ok');
+    } catch {
+      setStatus('复制失败，请手动复制', 'err');
     }
   });
 
