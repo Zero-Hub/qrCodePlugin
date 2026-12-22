@@ -48,20 +48,39 @@
       return;
     }
     els.site.textContent = new URL(tabUrl).hostname;
-    const granted = await chrome.permissions.request({
-      permissions: ['cookies'],
-      origins: ['*://*/*']
-    });
+    let granted = false;
+    try {
+      granted = await chrome.permissions.request({
+        permissions: ['cookies'],
+        origins: ['*://*/*']
+      });
+    } catch (e) {
+      els.site.textContent = '申请 Cookie 权限失败：' + (e.message || e);
+      return;
+    }
     if (!granted) {
       els.site.textContent = '未授权 Cookie 权限，无法管理。再次点 Cookie 页签可重新申请。';
       return;
     }
     loaded = true;
-    await refresh();
+    try {
+      await refresh();
+    } catch (e) {
+      els.empty.textContent = '读取 Cookie 失败：' + (e.message || e);
+      els.empty.classList.remove('hidden');
+    }
   }
 
   async function refresh() {
-    cookies = await chrome.cookies.getAll({ url: tabUrl });
+    // url 查询只返回适用于当前地址的；再按域名查一遍合并，避免漏掉父域 Cookie
+    const host = new URL(tabUrl).hostname;
+    const byUrl = await chrome.cookies.getAll({ url: tabUrl });
+    const byDomain = await chrome.cookies.getAll({ domain: host });
+    const seen = new Map();
+    for (const c of [...byUrl, ...byDomain]) {
+      seen.set([c.name, c.domain, c.path, c.storeId].join('|'), c);
+    }
+    cookies = [...seen.values()];
     cookies.sort((a, b) => a.name.localeCompare(b.name));
     renderList();
   }
