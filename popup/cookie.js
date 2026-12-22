@@ -48,14 +48,17 @@
       return;
     }
     els.site.textContent = new URL(tabUrl).hostname;
+    // 分开申请：Edge 对 permissions+origins 合并申请支持不佳，合并会报
+    // "Only permissions specified in the manifest may be requested"
     let granted = false;
     try {
-      granted = await chrome.permissions.request({
-        permissions: ['cookies'],
-        origins: ['<all_urls>']
-      });
+      granted = await chrome.permissions.request({ permissions: ['cookies'] });
+      if (granted) {
+        granted = await chrome.permissions.request({ origins: ['<all_urls>'] });
+      }
     } catch (e) {
-      els.site.textContent = '申请 Cookie 权限失败：' + (e.message || e);
+      els.site.textContent = '申请 Cookie 权限失败：' + (e.message || e) +
+        '。请确认已在 edge://extensions 刷新扩展使新 manifest 生效。';
       return;
     }
     if (!granted) {
