@@ -159,21 +159,12 @@
       setStatus(result.message, 'err');
       return;
     }
-    const template = QRMapping.normalizePortTemplate(els.portTemplate.value);
-    if (template === null) {
-      els.portTemplate.classList.add('invalid');
-      setStatus('端口域名模板不合法：需包含 {port} 且为 http(s) 地址，如 https://p{port}.example.com', 'err');
-      return;
-    }
-    els.portTemplate.classList.remove('invalid');
     try {
       await QRMapping.saveMappings(result.normalized);
-      await QRMapping.savePortTemplate(template);
-      els.portTemplate.value = template;
       // 用规范化后的结果替换草稿，让界面也展示清理后的 origin
       draft = result.normalized.map(r => ({ ...r }));
       render();
-      setStatus(`已保存 ${result.normalized.length} 条规则` + (template ? '和端口模板' : ''), 'ok');
+      setStatus(`已保存 ${result.normalized.length} 条规则`, 'ok');
     } catch (e) {
       setStatus('保存失败：' + (e.message || e), 'err');
     }
@@ -279,6 +270,24 @@
       added ? 'ok' : 'err');
   });
 
+  // 端口模板独立保存：失焦时校验并写入，不依赖规则区的「保存」
+  els.portTemplate.addEventListener('change', async () => {
+    const template = QRMapping.normalizePortTemplate(els.portTemplate.value);
+    if (template === null) {
+      els.portTemplate.classList.add('invalid');
+      setStatus('端口域名模板不合法：需包含 {port} 且为 http(s) 地址，如 https://p{port}.example.com', 'err');
+      return;
+    }
+    els.portTemplate.classList.remove('invalid');
+    try {
+      await QRMapping.savePortTemplate(template);
+      els.portTemplate.value = template;
+      setStatus(template ? '端口模板已保存' : '端口模板已清空', 'ok');
+    } catch (e) {
+      setStatus('端口模板保存失败：' + (e.message || e), 'err');
+    }
+  });
+
   // 探测本机 Caddy（127.0.0.1:18080/healthz）。
   // 扩展不能启停本地进程，这里只报状态；权限为可选权限，点击时才申请。
   els.btnCaddyCheck.addEventListener('click', async () => {
@@ -303,8 +312,8 @@
         els.caddyStatus.textContent = '18080 有响应但不是 Caddy 健康检查（HTTP ' + resp.status + '）';
         els.caddyStatus.classList.add('err');
       }
-    } catch {
-      els.caddyStatus.textContent = 'Caddy 未运行：终端执行 launchctl kickstart -k gui/$(id -u)/com.qr-mobile.caddy';
+    } catch (e) {
+      els.caddyStatus.textContent = '检测不到 Caddy（' + (e.name || 'Error') + '）：若 p端口地址能打开则是浏览器拦截了探测，可忽略；否则终端执行 launchctl kickstart -k gui/$(id -u)/com.qr-mobile.caddy';
       els.caddyStatus.classList.add('err');
     }
   });
