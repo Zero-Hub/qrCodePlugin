@@ -303,7 +303,7 @@
       if (template) {
         url = template.replace('p{port}', 'health').replace('{port}', 'health') + '/healthz';
       } else {
-        const granted = await chrome.permissions.request({ origins: ['http://127.0.0.1/*'] });
+        const granted = await chrome.permissions.request({ origins: ['<all_urls>'] });
         if (!granted) {
           els.caddyStatus.textContent = '未授权访问本机地址，无法检测；填好端口模板后可走公网检测';
           els.caddyStatus.classList.add('err');
