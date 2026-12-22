@@ -20,7 +20,10 @@
 
 	@port header_regexp port host ^p([0-9]{4,5})\.DOMAIN_REGEX$
 	handle @port {
-		reverse_proxy 127.0.0.1:{re.port.1}
+		reverse_proxy 127.0.0.1:{re.port.1} {
+			# Host 改回 localhost：IDEA 内置服务器、Vite 等会拒绝陌生 Host（404/403）
+			header_up Host localhost:{re.port.1}
+		}
 	}
 
 	handle {
