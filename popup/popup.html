@@ -7,7 +7,10 @@
 </head>
 <body>
   <header class="header">
-    <h1 class="title">当前页二维码</h1>
+    <nav class="tabs">
+      <button id="tab-qr" class="tab active" type="button">二维码</button>
+      <button id="tab-cookie" class="tab" type="button">Cookie</button>
+    </nav>
     <button id="btn-options" class="icon-btn" title="打开映射规则配置" aria-label="设置">
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
         <path fill="currentColor" d="M19.14 12.94a7.49 7.49 0 0 0 0-1.88l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.5 7.5 0 0 0-1.63-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54a7.5 7.5 0 0 0-1.63.94l-2.39-.96a.5.5 0 0 0-.61.22L2.72 8.84a.5.5 0 0 0 .12.64l2.03 1.58a7.49 7.49 0 0 0 0 1.88L2.84 14.5a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .61.22l2.39-.96a7.5 7.5 0 0 0 1.63.94l.36 2.54a.5.5 0 0 0 .5.42h3.84a.5.5 0 0 0 .5-.42l.36-2.54a7.5 7.5 0 0 0 1.63-.94l2.39.96a.5.5 0 0 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64ZM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7Z"/>
@@ -15,7 +18,7 @@
     </button>
   </header>
 
-  <main>
+  <main id="panel-qr">
     <div id="qrcode" class="qr-box" aria-live="polite"></div>
 
     <div id="error-box" class="error-box hidden" role="alert"></div>
@@ -40,10 +43,54 @@
     </details>
   </main>
 
+  <section id="panel-cookie" class="hidden">
+    <div id="cookie-site" class="cookie-site"></div>
+    <input id="cookie-search" class="cookie-search" type="search" placeholder="搜索 Cookie 名称" />
+    <div id="cookie-list" class="cookie-list"></div>
+    <div id="cookie-empty" class="hint hidden"></div>
+    <div id="cookie-editor" class="cookie-editor hidden">
+      <label>名称<input id="ck-name" type="text" /></label>
+      <label>值<textarea id="ck-value" rows="3"></textarea></label>
+      <div class="ck-grid">
+        <label>域名<input id="ck-domain" type="text" /></label>
+        <label>路径<input id="ck-path" type="text" value="/" /></label>
+      </div>
+      <div class="ck-grid">
+        <label>过期时间<input id="ck-expires" type="datetime-local" /></label>
+        <label>SameSite
+          <select id="ck-samesite">
+            <option value="unspecified">未指定</option>
+            <option value="lax">Lax</option>
+            <option value="strict">Strict</option>
+            <option value="no_restriction">None</option>
+          </select>
+        </label>
+      </div>
+      <div class="ck-checks">
+        <label><input id="ck-session" type="checkbox" /> 会话</label>
+        <label><input id="ck-secure" type="checkbox" /> Secure</label>
+        <label><input id="ck-httponly" type="checkbox" /> HttpOnly</label>
+        <label><input id="ck-hostonly" type="checkbox" /> 仅本域名</label>
+      </div>
+      <div class="ck-actions">
+        <button id="ck-save" class="btn primary" type="button">保存</button>
+        <button id="ck-delete" class="btn danger hidden" type="button">删除</button>
+        <button id="ck-cancel" class="btn" type="button">取消</button>
+      </div>
+    </div>
+    <div class="cookie-actions">
+      <button id="ck-add" class="btn" type="button">+ 新增</button>
+      <button id="ck-import" class="btn" type="button">导入</button>
+      <button id="ck-export" class="btn" type="button">导出</button>
+      <input id="ck-file" type="file" accept=".json,application/json" hidden />
+    </div>
+  </section>
+
   <div id="toast" class="toast hidden">已复制</div>
 
   <script src="../lib/qrcode.min.js"></script>
   <script src="../shared/mapping.js"></script>
   <script src="popup.js"></script>
+  <script src="cookie.js"></script>
 </body>
 </html>

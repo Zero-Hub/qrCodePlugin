@@ -1,196 +1,73 @@
-/* 配置页样式 */
-
+/* 简约风格：与弹窗一致，无卡片边框，留白分层 */
 * { box-sizing: border-box; }
-
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
   font-size: 14px;
-  color: #1f2328;
-  background: #f6f8fa;
-}
-
-.page {
-  max-width: 880px;
-  margin: 32px auto;
-  padding: 24px 28px 32px;
+  color: #111;
   background: #fff;
-  border: 1px solid #eaeef2;
-  border-radius: 8px;
 }
-
-h1 { margin: 0 0 8px; font-size: 18px; }
-
-.desc {
-  margin: 0 0 8px;
-  color: #57606a;
-  line-height: 1.6;
-}
-
-.example {
-  margin: 0 0 20px;
-  padding: 8px 12px;
-  background: #f6f8fa;
-  border-radius: 4px;
-  color: #57606a;
-  line-height: 1.7;
-  font-size: 13px;
-}
-
+.page { max-width: 760px; margin: 48px auto; padding: 0 24px 48px; }
+h1 { margin: 0 0 20px; font-size: 20px; font-weight: 600; }
+.desc { margin: 0 0 8px; color: #666; line-height: 1.7; }
+.example { margin: 0 0 12px; color: #888; line-height: 1.8; font-size: 13px; }
 code {
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-  background: #eaeef2;
-  padding: 1px 5px;
-  border-radius: 3px;
-  font-size: 12.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px; color: #333;
 }
-
-.rules-head,
-.rule-row {
+.help { margin-bottom: 28px; }
+.help summary { cursor: pointer; color: #999; font-size: 13px; }
+.help summary:hover { color: #111; }
+.rules-head, .rule-row {
   display: grid;
-  grid-template-columns: 50px 1fr 24px 1fr 70px;
-  gap: 8px;
+  grid-template-columns: 44px 1fr 24px 1fr 56px;
+  gap: 10px;
   align-items: center;
-  padding: 8px 4px;
+  padding: 9px 0;
 }
-
-.rules-head {
-  font-size: 12px;
-  color: #8a8f98;
-  border-bottom: 1px solid #eaeef2;
-  padding-bottom: 6px;
-}
-
-.rule-row {
-  border-bottom: 1px solid #f3f4f6;
-}
-
-.rule-row.invalid input {
-  border-color: #d73a49;
-  background: #fff5f5;
-}
-
+.rules-head { font-size: 12px; color: #aaa; border-bottom: 1px solid #eee; }
+.rule-row { border-bottom: 1px solid #f4f4f4; }
+.rule-row.invalid input[type="text"] { border-bottom-color: #c00; }
 .rule-row input[type="text"] {
-  width: 100%;
-  padding: 6px 8px;
-  border: 1px solid #d0d7de;
-  border-radius: 4px;
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 12.5px;
-  outline: none;
+  width: 100%; padding: 5px 0; border: none; border-bottom: 1px solid #e5e5e5;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px; outline: none; background: none;
 }
-
-.rule-row input[type="text"]:focus {
-  border-color: #0969da;
-  box-shadow: 0 0 0 2px rgba(9, 105, 218, 0.18);
-}
-
-.rule-row input[type="checkbox"] { transform: scale(1.05); cursor: pointer; }
-
-.col-en  { text-align: center; }
-.col-arrow { text-align: center; color: #8a8f98; }
+.rule-row input[type="text"]:focus { border-bottom-color: #111; }
+.rule-row input[type="checkbox"] { accent-color: #111; cursor: pointer; }
+.col-en { text-align: center; }
+.col-arrow { text-align: center; color: #ccc; }
 .col-act { text-align: right; }
-
 .btn-del {
-  background: transparent;
-  border: 1px solid #d0d7de;
-  color: #57606a;
-  border-radius: 4px;
-  padding: 4px 8px;
-  cursor: pointer;
-  font-size: 12px;
+  background: none; border: none; color: #bbb; cursor: pointer; font-size: 12px; padding: 4px;
 }
-
-.btn-del:hover {
-  background: #fff5f5;
-  border-color: #d73a49;
-  color: #d73a49;
-}
-
-.empty-tip {
-  color: #8a8f98;
-  text-align: center;
-  padding: 24px 0;
-}
-
-.actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 16px;
-}
-
+.btn-del:hover { color: #c00; }
+.empty-tip { color: #bbb; text-align: center; padding: 28px 0; }
+.actions { display: flex; align-items: center; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
 .btn {
-  background: #fff;
-  border: 1px solid #d0d7de;
-  color: #1f2328;
-  border-radius: 4px;
-  padding: 6px 14px;
-  cursor: pointer;
-  font-size: 13px;
+  background: none; border: 1px solid #ddd; border-radius: 999px; color: #333;
+  padding: 6px 16px; cursor: pointer; font-size: 13px;
 }
-
-.btn:hover { background: #f6f8fa; }
-
-.btn.primary {
-  background: #0969da;
-  border-color: #0969da;
-  color: #fff;
-}
-
-.btn.primary:hover { background: #0860c4; }
-
-.status {
-  font-size: 12.5px;
-  color: #57606a;
-  min-height: 1em;
-}
-
+.btn:hover { border-color: #111; color: #111; }
+.btn.primary { background: #111; border-color: #111; color: #fff; }
+.status { font-size: 12.5px; color: #888; }
 .status.ok { color: #1a7f37; }
-.status.err { color: #d73a49; }
-
-.actions-sep {
-  width: 1px;
-  align-self: stretch;
-  background: #eaeef2;
-}
-
-.hint {
-  margin: 10px 0 0;
-  color: #8a8f98;
-  font-size: 12.5px;
-  line-height: 1.6;
-}
-
-.template-box {
-  margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px solid #eaeef2;
-}
-.template-box label { font-weight: 600; font-size: 13px; }
-.template-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 8px;
-}
+.status.err { color: #c00; }
+.actions-sep { width: 14px; }
+.hint { margin: 12px 0 0; color: #aaa; font-size: 12.5px; line-height: 1.7; }
+.template-box { margin-top: 36px; }
+.template-box > label { font-weight: 600; font-size: 14px; }
+.template-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
 .template-row input[type="text"] {
-  flex: 1;
-  padding: 6px 8px;
-  border: 1px solid #d0d7de;
-  border-radius: 4px;
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 12.5px;
-  outline: none;
+  flex: 1; padding: 6px 0; border: none; border-bottom: 1px solid #e5e5e5;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px; outline: none; background: none;
 }
-.template-row input[type="text"]:focus {
-  border-color: #0969da;
-  box-shadow: 0 0 0 2px rgba(9, 105, 218, 0.18);
-}
-.template-row input.invalid { border-color: #d73a49; background: #fff5f5; }
-
-.tutorial { margin-top: 12px; font-size: 13px; color: #57606a; line-height: 1.7; }
-.tutorial summary { cursor: pointer; color: #0969da; }
+.template-row input[type="text"]:focus { border-bottom-color: #111; }
+.template-row input.invalid { border-bottom-color: #c00; }
+.tutorial { margin-top: 14px; font-size: 13px; color: #666; line-height: 1.8; }
+.tutorial summary { cursor: pointer; color: #999; }
+.tutorial summary:hover { color: #111; }
 .tutorial ol { margin: 8px 0; padding-left: 20px; }
 .cmd-row { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
 .cmd-row code { flex: 1; word-break: break-all; }

@@ -97,3 +97,8 @@ Partner Center 上传新包 → 按 [`STORE_LISTING.md`](./STORE_LISTING.md) 核
 ## 许可
 
 MIT
+
+
+## Cookie 管理（v1.2.0）
+
+弹窗顶部「Cookie」页签可查看、编辑、新增、删除当前站点的 Cookie，并支持导入/导出 JSON（兼容 Cookie-Editor 格式）。Cookie 与全站访问为可选权限，首次打开该页签时才申请；只用二维码功能不会申请，也不受影响。Cookie 数据只在本机处理，不上传。

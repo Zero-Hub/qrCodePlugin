@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "__MSG_appName__",
   "short_name": "QR Mobile",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "__MSG_appDesc__",
   "permissions": [
     "activeTab",
@@ -25,6 +25,10 @@
   },
   "default_locale": "en",
   "optional_host_permissions": [
-    "http://127.0.0.1/*"
+    "http://127.0.0.1/*",
+    "*://*/*"
+  ],
+  "optional_permissions": [
+    "cookies"
   ]
 }
